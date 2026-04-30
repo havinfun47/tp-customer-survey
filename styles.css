@@ -1,8 +1,8 @@
-/* ----- Toothpod brand tokens ----- */
+/* ----- Toothpod brand tokens (sourced from the official logo SVG) ----- */
 :root {
-  --tp-navy: #002340;
-  --tp-navy-soft: #013d7e;
-  --tp-teal: #2fdbe4;
+  --tp-navy: #004887;
+  --tp-navy-soft: #003a6d;
+  --tp-teal: #68cbdb;
   --tp-teal-deep: #108474;
   --tp-mint: #edf5f5;
   --tp-mint-2: #d6ecee;
@@ -10,14 +10,14 @@
   --tp-paper: #ffffff;
   --tp-ink: #1a1a1a;
   --tp-muted: #5f6b75;
-  --tp-line: #e3eaee;
+  --tp-line: #dfe7ee;
   --tp-error: #c0392b;
   --radius-sm: 6px;
   --radius-md: 12px;
-  --radius-lg: 18px;
-  --shadow-sm: 0 1px 2px rgba(0, 35, 64, 0.05);
-  --shadow-md: 0 8px 24px rgba(0, 35, 64, 0.06), 0 2px 6px rgba(0, 35, 64, 0.04);
-  --shadow-focus: 0 0 0 4px rgba(47, 219, 228, 0.35);
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(0, 72, 135, 0.05);
+  --shadow-md: 0 8px 24px rgba(0, 72, 135, 0.07), 0 2px 6px rgba(0, 72, 135, 0.04);
+  --shadow-focus: 0 0 0 4px rgba(104, 203, 219, 0.4);
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -41,8 +41,8 @@ body {
 body {
   min-height: 100dvh;
   background:
-    radial-gradient(ellipse at top, rgba(47, 219, 228, 0.18), transparent 55%),
-    radial-gradient(ellipse at bottom right, rgba(16, 132, 116, 0.12), transparent 55%),
+    radial-gradient(ellipse at top, rgba(104, 203, 219, 0.28), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(0, 72, 135, 0.08), transparent 55%),
     var(--tp-mint);
 }
 
@@ -61,27 +61,15 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  color: var(--tp-navy);
-  font-weight: 700;
-  letter-spacing: -0.01em;
+  text-decoration: none;
   margin-bottom: 28px;
 }
 
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background: var(--tp-paper);
-  border-radius: 50%;
-  color: var(--tp-teal-deep);
-  box-shadow: var(--shadow-sm);
-}
-
-.brand-name {
-  font-size: 18px;
+.brand-logo {
+  display: block;
+  width: auto;
+  height: 44px;
+  max-width: 180px;
 }
 
 .hero h1 {
@@ -130,10 +118,12 @@ body {
   background: var(--tp-paper);
   border: 1px solid var(--tp-line);
   border-radius: var(--radius-lg);
-  padding: 24px;
+  padding: 28px 30px 26px;
   margin: 0;
   box-shadow: var(--shadow-sm);
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  /* prevent legend from clipping into the top border in Chromium */
+  min-width: 0;
 }
 
 .q:focus-within {
@@ -141,15 +131,23 @@ body {
   box-shadow: var(--shadow-md);
 }
 
+/* Floating the legend (and clearing the next sibling) keeps it inside the
+   card padding instead of straddling the top border, which is the default
+   fieldset/legend behavior. */
 .q legend {
-  display: block;
+  float: left;
   width: 100%;
   font-weight: 600;
   font-size: 18px;
+  line-height: 1.45;
   color: var(--tp-navy);
   letter-spacing: -0.01em;
-  margin-bottom: 16px;
+  margin: 0 0 22px;
   padding: 0;
+}
+
+.q legend + * {
+  clear: left;
 }
 
 .q-num {
@@ -157,9 +155,9 @@ body {
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   font-weight: 700;
-  color: var(--tp-teal-deep);
+  color: var(--tp-navy);
   background: var(--tp-mint);
-  padding: 3px 8px;
+  padding: 4px 9px;
   border-radius: 999px;
   margin-right: 10px;
   vertical-align: 2px;
@@ -219,13 +217,13 @@ body {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--tp-teal-deep);
+  background: var(--tp-navy);
   transform: scale(0);
   transition: transform 0.12s ease;
 }
 
 .opt input[type="radio"]:checked {
-  border-color: var(--tp-teal-deep);
+  border-color: var(--tp-navy);
 }
 
 .opt input[type="radio"]:checked::before {
@@ -233,7 +231,7 @@ body {
 }
 
 .opt:has(input[type="radio"]:checked) {
-  border-color: var(--tp-teal-deep);
+  border-color: var(--tp-navy);
   background: var(--tp-mint);
 }
 
@@ -272,7 +270,7 @@ body {
 
 .opt-other .other-input:focus {
   outline: none;
-  border-color: var(--tp-teal-deep);
+  border-color: var(--tp-navy);
   box-shadow: var(--shadow-focus);
 }
 
@@ -309,7 +307,7 @@ body {
 
 .q textarea:focus {
   outline: none;
-  border-color: var(--tp-teal-deep);
+  border-color: var(--tp-navy);
   box-shadow: var(--shadow-focus);
 }
 
@@ -452,12 +450,13 @@ body {
   }
 
   .q {
-    padding: 18px;
-    border-radius: 14px;
+    padding: 22px 20px;
+    border-radius: 16px;
   }
 
   .q legend {
     font-size: 16.5px;
+    margin-bottom: 18px;
   }
 
   .opt {
