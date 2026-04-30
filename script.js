@@ -138,7 +138,9 @@
   function showThanks() {
     form.hidden = true;
     thanksEl.hidden = false;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    // Bring the thanks card into view (it sits below the hero) rather than
+    // jumping the page to the top, where the hero would hide the message.
+    thanksEl.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   form.addEventListener("submit", async function (e) {
