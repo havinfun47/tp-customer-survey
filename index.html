@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Toothpod &mdash; Customer Feedback</title>
+    <meta name="description" content="Share your experience with Toothpod. We&rsquo;d love to hear from you." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M16 3c-4 0-6 2.2-9 2.2C4.5 5.2 3 7 3 10.4c0 5.6 3 18.6 7 18.6 2 0 2.5-3.8 6-3.8s4 3.8 6 3.8c4 0 7-13 7-18.6 0-3.4-1.5-5.2-4-5.2-3 0-5-2.2-9-2.2Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">ToothPods</span>
+        </div>
+        <h1>Customer feedback</h1>
+        <p class="lede">
+          Thanks for being part of the Toothpod community. Your honest answers help us make the next-best-thing-to-brushing
+          even better.
+        </p>
+        <div class="meta">
+          <span class="meta-pill">10 questions</span>
+          <span class="meta-pill">~2 minutes</span>
+        </div>
+      </header>
+
+      <form id="survey" class="survey" novalidate>
+        <!-- Q1 -->
+        <fieldset class="q" data-q="role">
+          <legend><span class="q-num">01</span> Which best describes you?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="role" value="Dentist" required /><span>Dentist</span></label>
+            <label class="opt"><input type="radio" name="role" value="Dental hygienist/assistant" /><span>Dental hygienist / assistant</span></label>
+            <label class="opt"><input type="radio" name="role" value="Dental student" /><span>Dental student</span></label>
+            <label class="opt"><input type="radio" name="role" value="Other healthcare professional" /><span>Other healthcare professional</span></label>
+            <label class="opt"><input type="radio" name="role" value="Student (non-dental)" /><span>Student (non-dental)</span></label>
+            <label class="opt"><input type="radio" name="role" value="Working professional (non-healthcare)" /><span>Working professional (non-healthcare)</span></label>
+            <label class="opt"><input type="radio" name="role" value="Retired" /><span>Retired</span></label>
+            <label class="opt opt-other">
+              <input type="radio" name="role" value="__other__" data-other-target="role_other" />
+              <span>Other</span>
+              <input type="text" class="other-input" name="role_other" placeholder="Please specify" />
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Q2 -->
+        <fieldset class="q" data-q="usage_context">
+          <legend><span class="q-num">02</span> How are you primarily using Toothpod?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="usage_context" value="Personally" required /><span>Personally</span></label>
+            <label class="opt"><input type="radio" name="usage_context" value="With patients (clinical setting)" /><span>With patients (clinical setting)</span></label>
+            <label class="opt"><input type="radio" name="usage_context" value="Both personally and with patients" /><span>Both personally and with patients</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Q3 -->
+        <fieldset class="q" data-q="discovery">
+          <legend><span class="q-num">03</span> How did you first hear about Toothpod?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="discovery" value="Social media" required /><span>Social media</span></label>
+            <label class="opt"><input type="radio" name="discovery" value="Friend/word of mouth" /><span>Friend / word of mouth</span></label>
+            <label class="opt"><input type="radio" name="discovery" value="Online search" /><span>Online search</span></label>
+            <label class="opt opt-other">
+              <input type="radio" name="discovery" value="__other__" data-other-target="discovery_other" />
+              <span>Other</span>
+              <input type="text" class="other-input" name="discovery_other" placeholder="Please specify" />
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Q4 -->
+        <fieldset class="q" data-q="satisfaction">
+          <legend><span class="q-num">04</span> How satisfied are you with Toothpod so far?</legend>
+          <div class="options scale">
+            <label class="opt scale-opt"><input type="radio" name="satisfaction" value="Very satisfied" required /><span>Very satisfied</span></label>
+            <label class="opt scale-opt"><input type="radio" name="satisfaction" value="Satisfied" /><span>Satisfied</span></label>
+            <label class="opt scale-opt"><input type="radio" name="satisfaction" value="Neutral" /><span>Neutral</span></label>
+            <label class="opt scale-opt"><input type="radio" name="satisfaction" value="Unsatisfied" /><span>Unsatisfied</span></label>
+            <label class="opt scale-opt"><input type="radio" name="satisfaction" value="Very unsatisfied" /><span>Very unsatisfied</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Q5 -->
+        <fieldset class="q" data-q="main_reason">
+          <legend><span class="q-num">05</span> What is the main reason you&rsquo;re using Toothpod?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="main_reason" value="Fresh breath" required /><span>Fresh breath</span></label>
+            <label class="opt"><input type="radio" name="main_reason" value="Gum health" /><span>Gum health</span></label>
+            <label class="opt"><input type="radio" name="main_reason" value="Cavity prevention/enamel support" /><span>Cavity prevention / enamel support</span></label>
+            <label class="opt"><input type="radio" name="main_reason" value="Convenience (on-the-go oral care)" /><span>Convenience (on-the-go oral care)</span></label>
+            <label class="opt opt-other">
+              <input type="radio" name="main_reason" value="__other__" data-other-target="main_reason_other" />
+              <span>Other</span>
+              <input type="text" class="other-input" name="main_reason_other" placeholder="Please specify" />
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Q6 -->
+        <fieldset class="q" data-q="valuable_feature">
+          <legend><span class="q-num">06</span> What do you consider the most valuable feature of Toothpod?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="valuable_feature" value="Hydroxyapatite (enamel support)" required /><span>Hydroxyapatite (enamel support)</span></label>
+            <label class="opt"><input type="radio" name="valuable_feature" value="Gum health benefits" /><span>Gum health benefits</span></label>
+            <label class="opt"><input type="radio" name="valuable_feature" value="Ingredient profile (natural/non-fluoride/clean label)" /><span>Ingredient profile (natural / non-fluoride / clean label)</span></label>
+            <label class="opt"><input type="radio" name="valuable_feature" value="Convenience vs brushing/flossing" /><span>Convenience vs brushing / flossing</span></label>
+            <label class="opt"><input type="radio" name="valuable_feature" value="Taste/user experience" /><span>Taste / user experience</span></label>
+            <label class="opt"><input type="radio" name="valuable_feature" value="Patient compliance/ease of use" /><span>Patient compliance / ease of use</span></label>
+            <label class="opt opt-other">
+              <input type="radio" name="valuable_feature" value="__other__" data-other-target="valuable_feature_other" />
+              <span>Other</span>
+              <input type="text" class="other-input" name="valuable_feature_other" placeholder="Please specify" />
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- Q7 -->
+        <fieldset class="q" data-q="impact">
+          <legend><span class="q-num">07</span> Based on your experience, how would you rate Toothpod&rsquo;s impact on oral health?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="impact" value="Significant improvement" required /><span>Significant improvement</span></label>
+            <label class="opt"><input type="radio" name="impact" value="Moderate improvement" /><span>Moderate improvement</span></label>
+            <label class="opt"><input type="radio" name="impact" value="No noticeable change" /><span>No noticeable change</span></label>
+            <label class="opt"><input type="radio" name="impact" value="Too early to tell" /><span>Too early to tell</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Q8 -->
+        <fieldset class="q" data-q="frequency">
+          <legend><span class="q-num">08</span> How often are / did you use Toothpod?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="frequency" value="Multiple times per day" required /><span>Multiple times per day</span></label>
+            <label class="opt"><input type="radio" name="frequency" value="Once per day" /><span>Once per day</span></label>
+            <label class="opt"><input type="radio" name="frequency" value="A few times per week" /><span>A few times per week</span></label>
+            <label class="opt"><input type="radio" name="frequency" value="Rarely" /><span>Rarely</span></label>
+          </div>
+        </fieldset>
+
+        <!-- Q9 -->
+        <fieldset class="q" data-q="downside">
+          <legend><span class="q-num">09</span> What is the biggest downside or challenge you&rsquo;ve experienced so far?</legend>
+          <textarea
+            name="downside"
+            rows="4"
+            placeholder="Tell us anything that hasn&rsquo;t worked, surprised you, or could be better&hellip;"
+          ></textarea>
+        </fieldset>
+
+        <!-- Q10 -->
+        <fieldset class="q" data-q="repurchase">
+          <legend><span class="q-num">10</span> Which best describes you?</legend>
+          <div class="options">
+            <label class="opt"><input type="radio" name="repurchase" value="I plan to purchase again" required /><span>I plan to purchase again</span></label>
+            <label class="opt"><input type="radio" name="repurchase" value="I might purchase again" /><span>I might purchase again</span></label>
+            <label class="opt"><input type="radio" name="repurchase" value="I'm unlikely to purchase again" /><span>I&rsquo;m unlikely to purchase again</span></label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="submit" class="submit-btn">
+            <span class="submit-label">Submit feedback</span>
+            <span class="submit-spinner" aria-hidden="true"></span>
+          </button>
+          <p class="error" id="form-error" role="alert" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <section id="thanks" class="thanks" hidden>
+        <div class="thanks-card">
+          <div class="thanks-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" width="48" height="48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="24" cy="24" r="22" fill="#108474" />
+              <path d="m14 24 7 7 13-15" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h2>Thank you!</h2>
+          <p>Your feedback has been recorded. We genuinely appreciate the time you took to share it.</p>
+          <a class="thanks-link" href="https://toothpod.co/" target="_blank" rel="noopener">Back to toothpod.co &rarr;</a>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span>&copy; <span id="year"></span> Toothpod</span>
+      </footer>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
